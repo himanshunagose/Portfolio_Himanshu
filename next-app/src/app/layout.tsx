@@ -39,11 +39,12 @@ const person = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-theme="light" className={font.variable} suppressHydrationWarning>
-      <head>
+      {/* These stay out of the head: Netlify adds a comment there, and React then fails to match the elements in it. */}
+      <body>
         <script dangerouslySetInnerHTML={{ __html: restoreTheme }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
-      </head>
-      <body>{children}</body>
+        {children}
+      </body>
     </html>
   );
 }

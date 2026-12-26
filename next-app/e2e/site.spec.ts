@@ -283,6 +283,23 @@ test("theme is remembered on every page", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
 
+test("pages survive the comment that Netlify adds to the head", async ({ page }) => {
+  await page.route((url) => /^\/(normal|places\/\w+)?$/.test(url.pathname), async (r) => {
+    if (r.request().resourceType() !== "document") return r.continue();
+    const response = await r.fetch();
+    const html = await response.text();
+    const changed = html.replace(/<meta charSet="utf-8"\/>/i, "$&\n<!-- Hosted\n on Netlify -->\n");
+    expect(changed).not.toBe(html);
+    await r.fulfill({ response, body: changed });
+  });
+  await page.addInitScript(() => localStorage.setItem("theme", "dark"));
+  for (const path of ["/", "/normal", "/places/skills"]) {
+    await open(page, path);
+    await page.waitForTimeout(500);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  }
+});
+
 test("unknown addresses get a way back", async ({ page }) => {
   expect((await page.goto("/nowhere"))!.status()).toBe(404);
   await page.getByRole("link", { name: "Back to town" }).click();
