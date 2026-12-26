@@ -1,0 +1,90 @@
+.panel { position: absolute; left: 20px; top: 20px; bottom: 20px; width: min(410px, 38vw); display: flex; flex-direction: column; background: var(--surf); border-radius: 18px; box-shadow: 0 18px 50px -18px rgb(10 25 60 / 0.55); overflow: hidden; }
+.scr { flex: 1; min-height: 0; overflow: auto; padding: 26px 26px 30px; overscroll-behavior: contain; }
+.scr > section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.scr h1 { font-size: 36px; line-height: 1; }
+.scr h2 { font-size: 18px; letter-spacing: -0.02em; margin: 8px 0 4px; }
+.plc .kd { margin-top: -8px; }
+.top { display: flex; justify-content: space-between; gap: 16px; font-size: 15px; font-weight: 600; }
+.top a { padding: 4px 0; text-underline-offset: 4px; }
+.top a + a { text-align: right; }
+.app[data-touring] .top { display: none; }
+.grab { display: none; }
+
+.hi { display: flex; align-items: center; gap: 16px; }
+.hi img { width: 84px; height: 94px; object-fit: cover; object-position: 50% 0; background: var(--ye); border-radius: 14px; padding-top: 7px; flex: none; }
+.hi h1 { font-size: 42px; line-height: 0.96; }
+.pick legend { font-weight: 600; font-size: 15px; padding: 0; margin-bottom: 7px; }
+.pick { display: grid; grid-template-columns: 1fr 1fr; background: color-mix(in oklab, var(--ink) 9%, var(--surf)); border-radius: 12px; padding: 4px; margin-top: 30px; position: relative; }
+.pick legend { position: absolute; top: -29px; left: 0; }
+.pick label { position: relative; cursor: pointer; }
+.pick input { position: absolute; opacity: 0; inset: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+.pick span { display: block; text-align: center; padding: 10px 6px; border-radius: 9px; font-weight: 600; font-size: 15px; line-height: 1.3; }
+.pick :checked + span { background: var(--surf); box-shadow: 0 2px 6px -2px rgb(10 25 60 / 0.4); }
+.pick :focus-visible + span { outline: 3px solid var(--acc); outline-offset: 2px; }
+.live { display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: baseline; }
+.live a { font-weight: 600; text-underline-offset: 4px; padding: 4px 0; }
+.se { display: grid; gap: 6px; font-weight: 600; font-size: 15px; margin-top: 4px; }
+.se input { font-weight: 400; font-size: 16px; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--mute); background: var(--field); width: 100%; }
+.none { color: var(--mute); font-size: 15px; }
+.none:empty { display: none; }
+.list a { display: grid; padding: 9px 12px; margin: 0 -12px; border-radius: 10px; text-decoration: none; line-height: 1.3; }
+.list a:hover { background: color-mix(in oklab, var(--ink) 8%, var(--surf)); }
+.list span { color: var(--mute); font-size: 15px; }
+
+.who { display: grid; grid-template-columns: 132px 1fr; gap: 18px; align-items: end; }
+.who img { background: var(--ye); border-radius: 12px; padding-top: 12px; }
+.who .big { font-size: 17px; }
+
+.tour { padding: 16px 26px 14px; display: grid; gap: 11px; border-bottom: 1px solid var(--line); }
+.tour p { display: flex; justify-content: space-between; gap: 12px; }
+.tour p button { text-decoration: underline; text-underline-offset: 4px; font-size: 15px; min-height: 28px; }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px; }
+.seg i { height: 5px; border-radius: 9px; background: var(--line); transition: background 0.3s; }
+.seg i[data-done] { background: var(--acc); }
+.tb { display: flex; gap: 8px; }
+.tb button { min-height: 44px; padding: 8px 16px; border-radius: 10px; font-weight: 600; }
+.tb button:not(.b) { border: 1px solid var(--mute); }
+.tb .b { flex: 1; }
+.tb button:disabled { opacity: 0.45; cursor: default; }
+
+.skills, .skills-side, .skills-groups { display: contents; }
+.sk { display: flex; flex-wrap: wrap; gap: 7px; }
+.sk button, .sk span { display: block; padding: 7px 11px; font-size: 15px; line-height: 1.3; }
+.sk button { border-radius: 8px; border: 1px solid var(--mute); font-weight: 600; min-height: 36px; }
+.sk button:hover { background: color-mix(in oklab, var(--ink) 8%, var(--surf)); }
+.sk button[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: var(--on-acc); }
+.sk span { color: var(--mute); padding-inline: 2px; }
+.res { position: sticky; top: -26px; z-index: 2; margin: 0 -26px; padding: 14px 26px 8px; background: var(--warm); color: var(--on-warm); }
+.res:empty { display: none; }
+
+.contact-form { display: grid; gap: 18px; }
+.field { display: grid; gap: 6px; }
+.field label { font-size: 15px; font-weight: 500; }
+.field :is(input, textarea) { width: 100%; font-size: 16px; padding: 12px 14px; background: var(--field); border: 1px solid var(--mute); border-radius: 8px; }
+.field textarea { resize: vertical; }
+.field [aria-invalid="true"] { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
+.err { color: var(--bad); font-size: 14px; }
+.err:empty, .status:empty { display: none; }
+.trap { position: absolute; left: -9999px; }
+.submit { justify-self: start; min-height: 50px; padding-inline: 26px; }
+.submit:disabled { opacity: 0.65; cursor: progress; }
+.status[data-kind="sent"] { color: var(--good); }
+.status[data-kind="failed"] { color: var(--bad); }
+
+@media (max-width: 900px) {
+  .panel { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: 46%; border-radius: 20px 20px 0 0; transition: height 0.45s var(--ease); }
+  .app[data-at="town"] .panel { height: 43%; }
+  .app[data-touring] .panel { height: 52%; }
+  .app[data-tall] .panel { height: 88%; }
+  .grab { display: block; position: absolute; inset: 0 0 auto; height: 28px; z-index: 3; touch-action: none; border-radius: 20px 20px 0 0; }
+  .grab::before { content: ""; position: absolute; left: 50%; top: 11px; width: 44px; height: 5px; margin-left: -22px; border-radius: 9px; background: var(--mute); }
+  .scr { margin-top: 28px; padding: 6px 20px 24px; }
+  .scr h1 { font-size: 30px; }
+  .home.home { gap: 11px; }
+  .hi { gap: 12px; }
+  .hi img { width: 58px; height: 66px; border-radius: 11px; }
+  .hi h1 { font-size: clamp(27px, 8.4vw, 36px); }
+  .tour { margin-top: 26px; padding: 4px 20px 11px; gap: 8px; }
+  .app[data-touring] .scr { margin-top: 0; padding-top: 18px; }
+  .res { margin: 0 -20px; padding-inline: 20px; top: -6px; }
+}

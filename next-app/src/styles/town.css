@@ -1,0 +1,87 @@
+.app { position: fixed; inset: 0; overflow: hidden; background: var(--sea); }
+.map { position: absolute; inset: 0; touch-action: none; cursor: grab; user-select: none; }
+.map:focus-visible { outline-offset: -6px; outline-color: var(--ink); }
+.map[data-can] { cursor: pointer; }
+.map[data-drag] { cursor: grabbing; }
+.map > svg { width: 100%; height: 100%; max-width: none; }
+/* Nothing is placed until the camera knows the size of the screen. */
+.map > svg, .pins { opacity: 0; transition: opacity 0.5s; }
+.app[data-ready] :is(.map > svg, .pins) { opacity: 1; }
+
+.gr { fill: var(--gr); } .gr2 { fill: var(--gr2); } .cl { fill: var(--cl); } .cl.s { filter: brightness(0.82); }
+.dirt { fill: color-mix(in oklab, var(--cl) 70%, var(--pv)); }
+.rd { fill: var(--rd); } .pv { fill: var(--pv); } .wa { fill: var(--wa); } .cm { fill: var(--cm); }
+.nv { fill: var(--nv); } .nv2 { fill: var(--nv2); } .rdx { fill: var(--red); } .ye, .fl { fill: var(--ye); } .gn { fill: var(--gn); }
+.wn { fill: var(--wn); } .wn.dk { fill: var(--dk); } .wt { fill: var(--lake); } .wt2 { fill: var(--lake-edge); }
+.s1 { fill: rgb(12 22 60 / 0.1); } .s2 { fill: rgb(12 22 60 / 0.27); } .sh { fill: var(--sh); }
+.tr { fill: var(--tr); } .tl { fill: var(--tl); } .tk { stroke: #7b5236; stroke-width: 5; }
+.ln { fill: none; stroke: var(--ln); stroke-width: 2.5; stroke-dasharray: 13 13; }
+.ma { stroke: var(--ink); stroke-width: 4; }
+.ck { fill: #fff; stroke: #22336b; stroke-width: 3; } .ch, .ev { fill: none; stroke: #22336b; stroke-width: 3; }
+.pl { fill: none; stroke: #fff; stroke-width: 3; opacity: 0.8; }
+
+.map :is(.sh, .rr, .rt, .rt0, .rp, .deal, .car, .mail) { pointer-events: none; }
+.lot { fill: transparent; pointer-events: all; stroke: transparent; stroke-width: 7; stroke-linejoin: round; transition: stroke 0.2s; }
+.lot[data-hot] { stroke: var(--surf); }
+[data-theme="dark"] .lot[data-hot] { stroke: var(--acc); }
+.bd { transition: transform 0.35s var(--ease), opacity 0.3s; }
+.bd[data-hot] { transform: translateY(-14px); }
+.app[data-lit] .bd:not([data-in]) { opacity: 0.22; }
+.app[data-lit] .lot[data-in] { stroke: var(--acc); }
+.app[data-lit] .pin:not([data-in], [data-on]) { opacity: 0.35; }
+
+/* career replay: buildings drop into place when their year comes */
+.app[data-replay] .bd { transition: transform 0.7s var(--ease), opacity 0.45s; }
+.bd[data-ghost] { opacity: 0; transform: translateY(-90px); }
+.app[data-replay] .lot[data-ghost] { stroke: var(--gr2); stroke-dasharray: 12 14; stroke-width: 4; }
+.pin[data-ghost] { opacity: 0; visibility: hidden; }
+
+.rr { fill: rgb(31 157 107 / 0.2); stroke: var(--gn); stroke-width: 4; stroke-dasharray: 12 9; transition: fill 0.5s; }
+.app[data-replay] .rr { opacity: 0; }
+.app[data-at="attendance"][data-inside] .rr { fill: rgb(31 157 107 / 0.42); stroke-dasharray: none; }
+.rt, .rt0, .rp, .deal { opacity: 0; transition: opacity 0.5s; }
+.rt0, .rt, .deal { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.rt0 { stroke: #fff; stroke-width: 22; }
+.rt { stroke: #d92f22; stroke-width: 11; stroke-dasharray: 24 20; }
+.rp { fill: #fff; stroke: #d92f22; stroke-width: 7; }
+.app[data-at="career"]:not([data-replay]) :is(.rt0, .rt, .rp), .app[data-replay="5"] :is(.rt0, .rt, .rp) { opacity: 1; }
+.app[data-at="career"] .rt { animation: walk 1.4s linear infinite; }
+@keyframes walk { to { stroke-dashoffset: -44; } }
+.deal { stroke: #22336b; stroke-width: 8; stroke-dasharray: 2 17; }
+[data-theme="dark"] .deal { stroke: #fff; }
+.app[data-at="mera-agent"] .deal { opacity: 1; }
+
+.emp { opacity: 0; pointer-events: none; cursor: grab; transition: opacity 0.4s; }
+.emp .hit { fill: transparent; }
+.emp .body { fill: var(--red); stroke: #fff; stroke-width: 4; transition: fill 0.25s; }
+.emp .hd { fill: #fff; }
+.emp rect { fill: var(--surf); }
+.emp text { fill: var(--ink); font-weight: 700; font-size: 23px; }
+.app[data-at="attendance"] .emp { opacity: 1; pointer-events: auto; }
+.app[data-inside] .emp .body { fill: #0f7a4f; }
+
+.mail { opacity: 0; transition: opacity 0.4s, transform 1s var(--ease); }
+.app[data-at="edtech"] .mail { opacity: 1; }
+.mail rect { fill: #fff; stroke: #22336b; stroke-width: 4; }
+.mail path { fill: none; stroke: #d92f22; stroke-width: 5; stroke-linejoin: round; }
+
+.pins { position: absolute; inset: 0; pointer-events: none; overflow: hidden; isolation: isolate; }
+.pin { position: absolute; left: 0; top: 0; pointer-events: auto; background: var(--surf); color: var(--ink); font-weight: 600; font-size: 14.5px; line-height: 1.2; text-decoration: none; padding: 9px 12px; border-radius: 9px; white-space: nowrap; box-shadow: var(--lift); transition: background 0.25s, color 0.25s, opacity 0.25s; }
+.pin::after { content: ""; position: absolute; left: 50%; top: 100%; margin: -1px 0 0 -6px; border: 6px solid transparent; border-top-color: var(--surf); border-bottom: 0; transition: border-color 0.25s; }
+.pin svg { display: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round; }
+.pin[data-p="mera-agent"] { z-index: 2; }
+.pin:is([data-on], [data-hot]) { background: var(--acc); color: var(--on-acc); z-index: 3; }
+.pin:is([data-on], [data-hot])::after { border-top-color: var(--acc); }
+.pin[data-hot] { z-index: 4; }
+.pin[data-mini]:not([data-hot]) { padding: 6px; border-radius: 50%; }
+.pin[data-mini]:not([data-hot]) svg { display: block; }
+.pin[data-mini]:not([data-hot]) span { display: none; }
+
+.zoom { position: absolute; right: 20px; bottom: 20px; display: flex; gap: 6px; }
+.zoom button { min-width: 46px; height: 46px; border-radius: 10px; background: var(--surf); font-weight: 600; box-shadow: var(--lift); }
+.zoom > button:not(.theme) { font-size: 23px; }
+
+@media (max-width: 900px) {
+  .zoom { bottom: auto; top: 12px; right: 12px; }
+  .pin { font-size: 13px; padding: 7px 9px; }
+}
